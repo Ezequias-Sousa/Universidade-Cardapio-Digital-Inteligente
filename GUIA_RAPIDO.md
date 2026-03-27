@@ -22,8 +22,21 @@ Como você não tem permissão de administrador, a melhor forma de rodar e testa
 2. Clique no botão verde **"< > Code"**.
 3. Escolha a aba **"Codespaces"** e clique em **"Create codespace on main"**.
 4. Vai abrir um editor no seu navegador com tudo instalado!
-5. No terminal lá embaixo, digite:
-   - Para o Back-end: `cd server && npm install && npx prisma generate && npm start`
-   - Para o Front-end: `cd ../front && npm install && npm run dev`
+5. No terminal lá embaixo, você **PRECISA** entrar em cada pasta:
+
+   **Para o Front-end:**
+   ```bash
+   cd front
+   npm install
+   npm run dev
+   ```
+
+   **Para o Back-end (em um novo terminal):**
+   ```bash
+   cd server
+   npm install
+   npx prisma generate
+   npm start
+   ```
 
 Isso vai gerar um link para você ver o sistema funcionando direto na nuvem! ☁️✨
