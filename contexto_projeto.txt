@@ -1,0 +1,57 @@
+Visão Geral do Projeto
+O sistema tem dois "lados" principais: a Visão do Cliente (o que acontece quando ele escaneia o QR code) e a Visão do Restaurante (o painel de administração e controle).
+O Fluxo do Cliente:
+O cliente chega ao restaurante e encontra um QR Code na mesa.
+Ele escaneia o código com o celular, que o leva para uma página web (o front-end da sua aplicação). A URL já contém a identificação da mesa (ex: meucardapio.com/mesa/12).
+Ele visualiza o cardápio digital, dividido por categorias (Entradas, Pratos Principais, Bebidas, Sobremesas).
+Ele adiciona itens ao seu "carrinho" ou "bandeja".
+Ao finalizar, ele envia o pedido. O sistema registra o pedido e o associa à mesa correta.
+O Fluxo do Restaurante:
+Cozinha/Bar: Uma tela (um tablet ou monitor) exibe os novos pedidos em tempo real, mostrando os itens e a mesa. Conforme os pratos ficam prontos, eles marcam o item como "Em preparo" ou "Pronto para servir".
+Administrador/Gerente: Acessa um painel de controle (com login e senha) onde pode:
+Gerenciar o Cardápio (CRUD): Adicionar, editar, remover ou desativar pratos e bebidas. Alterar preços, descrições e fotos.
+Gerenciar Mesas: Cadastrar as mesas do restaurante e gerar/imprimir seus respectivos QR Codes.
+Visualizar Pedidos: Ver um histórico de todos os pedidos, filtrar por mesa, por status (pendente, em preparo, entregue, pago) e ver o total da conta da mesa.
+Fechar a Conta: Marcar uma mesa como "paga" para liberá-la.
+Por que essa ideia é perfeita para a sua atividade?
+Vamos mapear os requisitos do trabalho para este projeto:
+Caso de Uso Elaborado: Sim, envolve múltiplos atores (cliente, cozinha, admin) e estados (pedido pendente, em preparo, etc.).
+Autenticação e Autorização: Perfeito. O painel do administrador/cozinha precisa de login e senha. Rotas como POST /pratos (criar prato) devem ser protegidas.
+API RESTful: O front-end (cardápio do cliente) e o painel do admin consumirão a mesma API back-end para tudo: buscar o cardápio, enviar um pedido, atualizar o status, etc.
+Operações CRUD: Você terá CRUD completo para Pratos, Categorias, Mesas e Pedidos.
+Arquitetura Obrigatória:
+Front-end (React/Vue/Angular): Você construirá a interface do cardápio do cliente e o painel de administração. Pode ser um único projeto (SPA) que renderiza telas diferentes com base na URL e no login.
+Back-end (Container Docker): Sua API REST será empacotada em um container Docker, facilitando o deploy em qualquer serviço de nuvem (Render, Railway, AWS).
+Banco de Dados (Serviço Gerenciado): Os dados (cardápio, pedidos, mesas) ficarão em um banco de dados como Supabase (PostgreSQL) ou MongoDB Atlas, garantindo a persistência fora do container.
+DevOps e CI/CD: O fluxo é claro. Um push na branch main do GitHub pode disparar uma GitHub Action que:
+Roda os testes da API.
+Faz o build da imagem Docker do back-end.
+Envia a nova imagem para o serviço de nuvem (deploy).
+Segurança: Você usará variáveis de ambiente para a conexão com o banco de dados e para os segredos de autenticação (JWT Secret).
+Estrutura dos Dados (Modelos da API)
+Para começar a pensar na API, estes seriam seus principais modelos de dados:
+Categoria:
+id: Identificador único
+nome: "Bebidas", "Sobremesas", etc.
+Item (Prato ou Bebida):
+id: Identificador único
+nome: "Coca-Cola", "Filé à Parmegiana"
+descricao: "Arroz, fritas e filé coberto com queijo e molho de tomate."
+preco: 49.90
+foto_url: Link para a imagem do prato
+disponivel: true/false (para desativar um item sem apagar)
+categoria_id: Chave estrangeira para Categoria
+Mesa:
+id: Identificador único
+numero: 1, 2, 3...
+qr_code_url: Link para a imagem do QR Code
+Pedido:
+id: Identificador único
+mesa_id: Chave estrangeira para Mesa
+status: "pendente", "em_preparo", "entregue", "pago"
+data_hora: Timestamp da criação
+ItemPedido (Tabela de ligação):
+pedido_id: Chave estrangeira para Pedido
+item_id: Chave estrangeira para Item
+quantidade: 2 (ex: 2 Coca-Colas)
+observacao: "Sem cebola, por favor."

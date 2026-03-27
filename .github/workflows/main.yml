@@ -1,0 +1,33 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Use Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18.x'
+
+    - name: Install Dependencies (Backend)
+      run: cd server && npm install
+
+    - name: Run Tests
+      run: cd server && npm test
+
+    - name: Build Docker Image
+      run: |
+        docker build -t bistro-backend ./server
+        # Aqui viria o push para o Registro (Docker Hub / AWS ECR)
+
+    - name: Deploy to Render (Exemplo)
+      if: github.ref == 'refs/heads/main'
+      run: curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
