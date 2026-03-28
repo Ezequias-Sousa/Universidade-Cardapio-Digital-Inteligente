@@ -5,15 +5,15 @@
 <br/>
 
 [![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7B2FBE?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-6A0DAD?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-8B5CF6?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Docker](https://img.shields.io/badge/Docker-5B21B6?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
-[![Prisma](https://img.shields.io/badge/Prisma-7C3AED?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
 
-[![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-9333EA?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge)](LICENSE)
-[![Unifor](https://img.shields.io/badge/Projeto-Unifor%20EAD-6D28D9?style=for-the-badge&logo=graduation-cap)](https://www.unifor.br/)
+[![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Unifor](https://img.shields.io/badge/Projeto-Unifor%20EAD-6D28D9?style=for-the-badge)](https://www.unifor.br/)
 
 <br/>
 
@@ -24,8 +24,6 @@
 ---
 
 ## 🧠 Sobre o Projeto
-
-A ideia surgiu de uma pergunta simples: **por que ainda usamos papel em 2026?**
 
 O **Cardápio Digital Inteligente** é uma aplicação web fullstack pensada para modernizar o atendimento em bares e restaurantes. O cliente chega à mesa, escaneia um **QR Code**, e já pode ver o cardápio completo, montar o próprio pedido e enviar diretamente para a cozinha — tudo pelo celular, sem precisar chamar o garçom.
 
@@ -252,6 +250,6 @@ Feito com muita curiosidade e algumas xícaras de café por **Ezequias Sousa**.
 <div align="center">
 
 *Projeto desenvolvido para a disciplina de **Desenvolvimento de Software em Nuvem***
-*Universidade de Fortaleza — Unifor EAD · 2025*
+*Universidade de Fortaleza — Unifor EAD · 2026*
 
 </div>
