@@ -1,25 +1,34 @@
-import { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 
 const CartContext = createContext();
 
+// Contexto do carrinho — disponibiliza os dados do pedido pra toda a aplicação
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
+  // Adiciona um item ao carrinho; se já existir, só aumenta a quantidade
   const addToCart = (product) => {
     setCart(prev => {
       const existing = prev.find(item => item.id === product.id);
       if (existing) {
-        return prev.map(item => item.id === product.id 
-          ? { ...item, quantity: item.quantity + 1 } 
-          : item
+        return prev.map(item =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
         );
       }
       return [...prev, { ...product, quantity: 1 }];
     });
   };
 
+  // Remove ou diminui a quantidade. Se chegar a 0, tira do carrinho
   const removeFromCart = (productId) => {
-    setCart(prev => prev.filter(item => item.id !== productId));
+    setCart(prev => {
+      const existing = prev.find(item => item.id === productId);
+      if (!existing) return prev;
+      if (existing.quantity <= 1) return prev.filter(item => item.id !== productId);
+      return prev.map(item => item.id === productId ? { ...item, quantity: item.quantity - 1 } : item);
+    });
   };
 
   const clearCart = () => setCart([]);

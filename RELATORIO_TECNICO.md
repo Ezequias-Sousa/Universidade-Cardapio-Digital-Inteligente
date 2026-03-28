@@ -44,6 +44,8 @@ A estratégia adotada foca em automação total (DevOps):
 - **Solução:** Implementação de um polling eficiente no Dashboard administrativo que atualiza a lista de pedidos a cada 5 segundos, garantindo agilidade sem sobrecarregar o servidor.
 
 ## 7. Diferenciais Implementados (Bônus)
-- **Série Inteligente:** Integração com a API de clima Open-Meteo para oferecer sugestões dinâmicas no cardápio baseadas na temperatura local.
-- **Feature Flag:** Arquivo de configuração dinâmico no servidor para controle de funcionalidades sem necessidade de novo deploy.
-- **Observabilidade:** Sistema completo de logs estruturados utilizando a biblioteca Winston para auditoria de falhas.
+- **Integração Inteligente:** Uso da API Open-Meteo para sugestões dinâmicas baseadas no clima de Fortaleza.
+- **Performance:** Implementação de **Cache em Memória** para reduzir latência e consumo de APIs externas.
+- **Configuração Dinâmica:** Suporte a **Feature Flags** (via env) para habilitar funcionalidades como a barra de pesquisa sem re-deploy.
+- **Monitoramento:** Logs estruturados com Winston para observabilidade.
+- **Automação de QA:** Suite de testes automatizados com Jest/Supertest integrada ao fluxo de CI/CD.

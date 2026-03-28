@@ -1,0 +1,29 @@
+2026-03-27 23:13:19:1319 [31merror[39m: [31mPrismaClientValidationError: [39m
+[31mInvalid `prisma.user.findUnique()` invocation in[39m
+[31mC:\Users\ezequ\Downloads\unifor\unifor\server\src\controllers\auth.controller.ts:13:44[39m
+
+[31m  10 try {[39m
+[31m  11   const { email, password, name, role } = req.body;[39m
+[31m  12 [39m
+[31m→ 13   const existingUser = await prisma.user.findUnique({[39m
+[31m         where: {[39m
+[31m           email: undefined,[39m
+[31m       ?   id?: String,[39m
+[31m       ?   AND?: UserWhereInput | UserWhereInput[],[39m
+[31m       ?   OR?: UserWhereInput[],[39m
+[31m       ?   NOT?: UserWhereInput | UserWhereInput[],[39m
+[31m       ?   password?: StringFilter | String,[39m
+[31m       ?   name?: StringFilter | String,[39m
+[31m       ?   role?: StringFilter | String,[39m
+[31m       ?   createdAt?: DateTimeFilter | DateTime,[39m
+[31m       ?   updatedAt?: DateTimeFilter | DateTime[39m
+[31m         }[39m
+[31m       })[39m
+
+[31mArgument `where` of type UserWhereUniqueInput needs at least one of `id` or `email` arguments. Available options are marked with ?.[39m
+[31m    at wn (C:\Users\ezequ\Downloads\unifor\unifor\server\node_modules\@prisma\client\runtime\library.js:29:1363)[39m
+[31m    at $n.handleRequestError (C:\Users\ezequ\Downloads\unifor\unifor\server\node_modules\@prisma\client\runtime\library.js:121:6958)[39m
+[31m    at $n.handleAndLogRequestError (C:\Users\ezequ\Downloads\unifor\unifor\server\node_modules\@prisma\client\runtime\library.js:121:6623)[39m
+[31m    at $n.request (C:\Users\ezequ\Downloads\unifor\unifor\server\node_modules\@prisma\client\runtime\library.js:121:6307)[39m
+[31m    at async l (C:\Users\ezequ\Downloads\unifor\unifor\server\node_modules\@prisma\client\runtime\library.js:130:9633)[39m
+[31m    at async register (C:\Users\ezequ\Downloads\unifor\unifor\server\src\controllers\auth.controller.ts:13:26)[39m

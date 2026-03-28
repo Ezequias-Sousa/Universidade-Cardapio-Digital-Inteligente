@@ -3,13 +3,16 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
+// Cria um novo pedido a partir dos itens selecionados pelo cliente
 export const createOrder = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { tableId, items } = req.body; // items: [{ itemId, quantity, notes }]
+    // Espera receber: tableId e items: [{ itemId, quantity, notes }]
+    const { tableId, items } = req.body;
 
     let total = 0;
     const orderItemsData = [];
 
+    // Busca o preço atual de cada item no banco antes de salvar
     for (const item of items) {
       const dbItem = await prisma.item.findUnique({ where: { id: item.itemId } });
       if (!dbItem) continue;
@@ -39,6 +42,7 @@ export const createOrder = async (req: Request, res: Response, next: NextFunctio
   } catch (err) { next(err); }
 };
 
+// Lista os pedidos, com opção de filtrar por status (ex: pending, done)
 export const getOrders = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { status } = req.query;
@@ -51,6 +55,7 @@ export const getOrders = async (req: Request, res: Response, next: NextFunction)
   } catch (err) { next(err); }
 };
 
+// Atualiza o status de um pedido (ex: pending → preparing → done)
 export const updateOrderStatus = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params;

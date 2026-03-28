@@ -1,3 +1,4 @@
+import React from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { CustomerMenu } from './pages/CustomerMenu';
 import { Checkout } from './pages/Checkout';

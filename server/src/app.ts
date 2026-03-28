@@ -11,14 +11,14 @@ dotenv.config();
 
 const app = express();
 
-// Configuração do Swagger
+// Swagger — documentação interativa da API acessível em /api-docs
 const swaggerOptions = {
   definition: {
     openapi: '3.0.0',
     info: {
       title: 'Bistro QR API',
       version: '1.0.0',
-      description: 'Documentação da API do Cardápio Digital',
+      description: 'Documentação dos endpoints do cardápio digital Bistro QR',
     },
     servers: [{ url: 'http://localhost:3001/api' }],
   },
@@ -27,20 +27,20 @@ const swaggerOptions = {
 const swaggerDocs = swaggerJsdoc(swaggerOptions);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
-// Middlewares
+// Middlewares básicos
 app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
 
-// Rotas
+// Todas as rotas da aplicação ficam sob /api
 app.use('/api', routes);
 
-// Rota de saúde (Health Check)
+// Endpoint simples pra verificar se o servidor está de pé
 app.get('/health', (req, hres) => {
   hres.status(200).json({ status: 'ok', uptime: process.uptime() });
 });
 
-// Middleware de Erro
+// Captura qualquer erro que não foi tratado nas rotas
 app.use(errorHandler);
 
 export default app;
